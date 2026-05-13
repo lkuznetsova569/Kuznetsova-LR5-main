@@ -1,0 +1,27 @@
+# Файл конфигурации проекта для Poetry — системы управления зависимостями и сборкой пакетов Python
+
+# Секция [tool.poetry] описывает метаданные проекта
+[tool.poetry]
+name = "python-template"          # Название проекта (обычно совпадает с именем пакета)
+version = "0.1.0"                 # Текущая версия проекта (семантическое версионирование)
+description = ""                  # Краткое описание проекта (пока пустое, можно заполнить позже)
+authors = ["Your Name <you@example.com>"]  # Список авторов проекта
+
+# Секция [tool.poetry.dependencies] — основные зависимости проекта (требуются для работы приложения)
+[tool.poetry.dependencies]
+python = ">=3.10.0,<3.11"        # Версия Python: минимум 3.10, но исключая 3.11 (совместимость)
+numpy = "^1.22.2"                # NumPy — фундаментальная библиотека для научных вычислений и массивов
+replit = "^3.2.4"                # Библиотека Replit — для взаимодействия с функциями платформы Replit
+Flask = "^2.2.0"                 # Flask — микрофреймворк для создания веб-приложений
+urllib3 = "^1.26.12"             # urllib3 — мощный HTTP-клиент с поддержкой пулов соединений
+
+# Секция [tool.poetry.dev-dependencies] — зависимости для разработки (не попадают в финальную сборку)
+[tool.poetry.dev-dependencies]
+debugpy = "^1.6.2"               # debugpy — реализация протокола отладки Debug Adapter Protocol (для IDE)
+replit-python-lsp-server = {extras = ["yapf", "rope", "pyflakes"], version = "^1.5.9"}  # LSP-сервер Python для Replit
+          # extras: yapf (форматтер кода), rope (рефакторинг), pyflakes (проверка ошибок)
+
+# Секция [build-system] — настройки системы сборки (Poetry использует PEP 517/518)
+[build-system]
+requires = ["poetry-core>=1.0.0"]   # Минимальная версия poetry-core, необходимая для сборки
+build-backend = "poetry.core.masonry.api"  # Бэкенд сборки (стандартный для Poetry)
